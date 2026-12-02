@@ -166,6 +166,26 @@ export const showcasedProjects: IProjectItem[] = [
     imageSrc: '/projects/bearx.png',
     imageAlt: 'Bear-X project preview',
   },
+  {
+    slug: 'ward-rounds',
+    name: 'Ward Rounds',
+    eyebrow: 'Nursing exam practice game',
+    summary: 'A nursing exam practice game set in a fictional hospital.',
+    description:
+      'Ward Rounds lets learners play a sample ward and gives private pilot participants a study library for organizing exam materials and generating practice quizzes.',
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/FrancoisCoding/ward-rounds',
+        external: true,
+        tone: 'secondary',
+      },
+    ],
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Gemini'],
+    preview: 'image',
+    imageSrc: '/projects/ward-rounds.webp',
+    imageAlt: 'Illustration of the Ward Rounds sample hospital ward',
+  },
 ];
 
 export const projectsData = [financeFlowProject, ...showcasedProjects];
@@ -214,6 +234,13 @@ export const homeProjectTiles: IHomeProjectTile[] = [
     cardClassName: 'min-h-[24rem] lg:min-h-[31rem]',
     imageSrc: '/projects/bearx.png',
     imageAlt: 'Bear-X project preview',
+    sizes: '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw',
+  },
+  {
+    key: 'ward-rounds',
+    projectSlug: 'ward-rounds',
+    className: '',
+    cardClassName: 'min-h-[24rem] lg:min-h-[31rem]',
     sizes: '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw',
   },
 ];

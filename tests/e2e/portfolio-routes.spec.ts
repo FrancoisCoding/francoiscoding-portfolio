@@ -53,3 +53,23 @@ test('career and project destinations remain available through the portfolio', a
     'https://github.com/FrancoisCoding/personal-finance',
   );
 });
+
+test('Ward Rounds has a working thumbnail and repository link on both listings', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+
+  for (const path of ['/#projects', '/projects']) {
+    await page.goto(path);
+    const thumbnail = page.getByAltText(
+      'Illustration of the Ward Rounds sample hospital ward',
+    );
+    await thumbnail.scrollIntoViewIfNeeded();
+    await thumbnail.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(
+      page.getByRole('link', {
+        name: 'Open GitHub repository for Ward Rounds',
+      }),
+    ).toHaveAttribute('href', 'https://github.com/FrancoisCoding/ward-rounds');
+  }
+});
