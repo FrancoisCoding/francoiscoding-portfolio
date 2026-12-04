@@ -40,8 +40,7 @@ test('career and project destinations remain available through the portfolio', a
   await page.goto('/');
   const featuredProject = page
     .locator('#projects')
-    .getByRole('article')
-    .first();
+    .getByRole('article', { name: 'FinanceFlow', exact: true });
   await featuredProject.hover();
   await expect(
     featuredProject.getByRole('link', { name: 'FinanceFlow', exact: true }),
@@ -54,20 +53,24 @@ test('career and project destinations remain available through the portfolio', a
   );
 });
 
-test('Ward Rounds has a working thumbnail and repository link on both listings', async ({
+test('Ward Rounds leads both project listings with its thumbnail and links', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 
   for (const path of ['/#projects', '/projects']) {
     await page.goto(path);
-    const thumbnail = page.getByAltText(
-      'Illustration of the Ward Rounds sample hospital ward',
+    const card = page.getByRole('main').getByRole('article').first();
+    const thumbnail = card.getByAltText(
+      'Ward Rounds study library and practice quiz previews',
     );
     await thumbnail.scrollIntoViewIfNeeded();
     await thumbnail.evaluate((image: HTMLImageElement) => image.decode());
     await expect(
-      page.getByRole('link', {
+      card.getByRole('link', { name: 'Ward Rounds', exact: true }),
+    ).toHaveAttribute('href', 'https://ward-rounds-three.vercel.app/');
+    await expect(
+      card.getByRole('link', {
         name: 'Open GitHub repository for Ward Rounds',
       }),
     ).toHaveAttribute('href', 'https://github.com/FrancoisCoding/ward-rounds');

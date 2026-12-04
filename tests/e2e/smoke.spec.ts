@@ -7,10 +7,8 @@ test('home shows hero and financeflow project link', async ({ page }) => {
     page.getByRole('heading', { name: "I'm Isaiah." }),
   ).toBeVisible();
 
-  await page.locator('article').first().hover();
-
   await expect(
-    page.getByRole('link', { name: 'FinanceFlow' }).first(),
+    page.getByRole('link', { name: 'FinanceFlow', exact: true }).first(),
   ).toHaveAttribute('href', 'https://www.financeflow.dev');
 });
 
