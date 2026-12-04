@@ -341,7 +341,7 @@ export default function AboutPage() {
 
               <div className="max-w-[40rem] space-y-5 text-[1.03rem] leading-8 text-white/76">
                 <p>
-                  With 7+ years of experience across product engineering,
+                  With 8+ years of experience across product engineering,
                   frontend architecture, backend systems, and internal tools, I
                   build software that is clean, fast, and practical.
                 </p>

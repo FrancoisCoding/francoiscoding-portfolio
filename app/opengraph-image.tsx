@@ -115,7 +115,7 @@ export default function OpenGraphImage() {
             }}
           />
           <div style={{ fontSize: 26 }}>
-            Available for work · 7+ years experience
+            Available for work · 8+ years experience
           </div>
         </div>
 

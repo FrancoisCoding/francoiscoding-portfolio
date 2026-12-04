@@ -8,7 +8,7 @@ import { useReducedMotionPreference } from '@/hooks/use-reduced-motion';
 import { siteConfig } from '@/lib/site-config';
 import { TextGenerateEffect } from '@/components/ui/text-generate-effect';
 
-const heroHighlights = ['7+ years of experience'];
+const heroHighlights = ['8+ years of experience'];
 const heroHeadlineLines = [
   "I'm Isaiah.",
   'Full stack developer.',
