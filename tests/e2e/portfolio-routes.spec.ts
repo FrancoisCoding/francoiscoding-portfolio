@@ -62,7 +62,7 @@ test('Ward Rounds leads both project listings with its thumbnail and links', asy
     await page.goto(path);
     const card = page.getByRole('main').getByRole('article').first();
     const thumbnail = card.getByAltText(
-      'Ward Rounds study library and practice quiz previews',
+      'Ward Rounds arcade-style study library and sample ward on desktop and phone',
     );
     await thumbnail.scrollIntoViewIfNeeded();
     await thumbnail.evaluate((image: HTMLImageElement) => image.decode());
@@ -74,5 +74,24 @@ test('Ward Rounds leads both project listings with its thumbnail and links', asy
         name: 'Open GitHub repository for Ward Rounds',
       }),
     ).toHaveAttribute('href', 'https://github.com/FrancoisCoding/ward-rounds');
+  }
+});
+
+test('Sandbox Volleyball follows Ward Rounds with its thumbnail and live link', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+
+  for (const path of ['/#projects', '/projects']) {
+    await page.goto(path);
+    const card = page.getByRole('main').getByRole('article').nth(1);
+    const thumbnail = card.getByAltText(
+      /Sandbox Volleyball (tournament site on desktop and phone|project preview)/,
+    );
+    await thumbnail.scrollIntoViewIfNeeded();
+    await thumbnail.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(
+      card.getByRole('link', { name: 'Sandbox Volleyball', exact: true }),
+    ).toHaveAttribute('href', 'https://sandbox-volleyball.vercel.app/');
   }
 });

@@ -83,7 +83,29 @@ export const showcasedProjects: IProjectItem[] = [
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Gemini'],
     preview: 'image',
     imageSrc: '/projects/wardrounds.png',
-    imageAlt: 'Ward Rounds study library and practice quiz previews',
+    imageAlt:
+      'Ward Rounds arcade-style study library and sample ward on desktop and phone',
+  },
+  {
+    slug: 'sandbox-volleyball',
+    name: 'Sandbox Volleyball',
+    eyebrow: 'Beach volleyball tournament site',
+    summary:
+      'Tournament registration site for Central Florida beach doubles, with schedules, rankings, and a player guide.',
+    description:
+      'A rebuilt tournament site where teams browse upcoming events, register online, and follow rankings, with an organizer dashboard for capacity, payments, check-in, and standings.',
+    links: [
+      {
+        label: 'Visit site',
+        href: 'https://sandbox-volleyball.vercel.app/',
+        external: true,
+        tone: 'primary',
+      },
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zod'],
+    preview: 'image',
+    imageSrc: '/projects/sbvolley.png',
+    imageAlt: 'Sandbox Volleyball tournament site on desktop and phone',
   },
   {
     slug: 'tesla-usb-manager',
@@ -202,6 +224,15 @@ export const homeProjectTiles: IHomeProjectTile[] = [
     projectSlug: 'ward-rounds',
     className: '',
     cardClassName: 'min-h-[24rem] lg:min-h-[31rem]',
+    sizes: '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw',
+  },
+  {
+    key: 'sandbox-volleyball',
+    projectSlug: 'sandbox-volleyball',
+    className: '',
+    cardClassName: 'min-h-[24rem] lg:min-h-[31rem]',
+    imageSrc: '/projects/sbvolley.png',
+    imageAlt: 'Sandbox Volleyball project preview',
     sizes: '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw',
   },
   {
